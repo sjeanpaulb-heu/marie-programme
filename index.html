@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme d'anglais de Marie · Fluency Blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101c34; --navy2:#1a2a4a; --gold:#c9a227; --gold-soft:#e9d99b;
+  --ivory:#faf7f0; --ink:#2a2a33; --muted:#6b6f7c;
+  --blue:#2e75b6; --blue-soft:#e8f1f9;
+  --teal:#1f8a70; --teal-soft:#e6f4f0;
+  --terra:#c55a11; --terra-soft:#fbeef3f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;font-size:16.5px}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#24365e 100%);color:#fff;padding:84px 0 72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border:1px solid rgba(201,162,39,.35);border-radius:50%}
+.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:340px;height:340px;border:1px solid rgba(201,162,39,.2);border-radius:50%}
+.hero .kicker{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600;margin-bottom:18px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5.4vw,52px);font-weight:700;line-height:1.15;margin-bottom:16px}
+.hero p.sub{color:#cfd6e6;font-size:18px;max-width:560px}
+.hero .rule{width:64px;height:3px;background:var(--gold);margin:26px 0 0;border-radius:2px}
+
+/* SECTIONS */
+section{padding:56px 0 8px}
+h2.sec{font-family:'Playfair Display',serif;font-size:30px;color:var(--navy);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+h2.sec .num{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--gold);border:1.5px solid var(--gold);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.lead{font-size:17.5px}
+
+ul.ticks{list-style:none;margin:14px 0}
+ul.ticks li{position:relative;padding:9px 0 9px 34px;border-bottom:1px solid #eee7d8}
+ul.ticks li:last-child{border-bottom:none}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--gold-soft);border:2px solid var(--gold)}
+ul.ticks li b{color:var(--navy)}
+
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.goal{background:#fff;border:1px solid #eee4cf;border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(16,28,52,.05)}
+.goal h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+@media(max-width:640px){.goals{grid-template-columns:1fr}}
+
+/* PHASES */
+.phase{background:#fff;border-radius:18px;overflow:hidden;margin:26px 0;box-shadow:0 4px 18px rgba(16,28,52,.08);border:1px solid #f0e8d6}
+.phase .head{padding:20px 26px;color:#fff;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.phase .head .wk{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.phase .head h3{font-family:'Playfair Display',serif;font-size:23px;font-weight:700}
+.phase.p1 .head{background:linear-gradient(120deg,#245f96,var(--blue))}
+.phase.p2 .head{background:linear-gradient(120deg,#176a52,var(--teal))}
+.phase.p3 .head{background:linear-gradient(120deg,#9c480e,var(--terra))}
+.phase .body{padding:24px 26px}
+.phase h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:18px 0 8px}
+.phase.p1 h4{color:var(--blue)} .phase.p2 h4{color:var(--teal)} .phase.p3 h4{color:var(--terra)}
+.phase h4:first-child{margin-top:0}
+ul.chunks{list-style:none}
+ul.chunks li{padding:7px 0 7px 26px;position:relative}
+ul.chunks li::before{content:"›";position:absolute;left:4px;font-weight:700;color:var(--gold);font-size:19px;top:4px}
+.en{font-style:italic;color:#454a58}
+.mission{margin:22px 0 4px;border-radius:12px;padding:16px 20px;font-size:15.5px}
+.phase.p1 .mission{background:var(--blue-soft);border-left:4px solid var(--blue)}
+.phase.p2 .mission{background:var(--teal-soft);border-left:4px solid var(--teal)}
+.phase.p3 .mission{background:#fdf0e4;border-left:4px solid var(--terra)}
+.mission b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+
+/* LISTENING */
+.listen-card{background:linear-gradient(150deg,var(--navy),#22345c);color:#fff;border-radius:18px;padding:30px;margin-top:10px;position:relative;overflow:hidden}
+.listen-card::after{content:"▶";position:absolute;right:22px;top:18px;font-size:64px;color:rgba(201,162,39,.18)}
+.listen-card h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;color:var(--gold-soft)}
+.listen-card p{color:#d5dbea;font-size:15.5px;max-width:560px}
+.listen-card a.btn{display:inline-block;margin-top:18px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:12px 22px;border-radius:30px;font-size:15px}
+.listen-card a.btn:hover{background:var(--gold-soft)}
+.steps{counter-reset:s;list-style:none;margin:18px 0 6px}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed #e6dcc4}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold-soft);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+
+/* SESSION */
+.session{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.slot{background:#fff;border:1px solid #eee4cf;border-radius:12px;padding:14px 16px}
+.slot .t{font-family:'Playfair Display',serif;color:var(--gold);font-size:20px;font-weight:700}
+.slot .n{font-size:13.5px;color:var(--muted)}
+.note{margin-top:18px;font-size:15px;color:var(--muted);font-style:italic}
+
+.callout{border-left:4px solid var(--gold);background:#fff;border-radius:0 12px 12px 0;padding:16px 20px;margin:16px 0;font-size:15.5px;box-shadow:0 2px 8px rgba(16,28,52,.04)}
+
+/* CLOSER */
+.closer{background:linear-gradient(160deg,var(--navy),#24365e);color:#fff;text-align:center;padding:70px 24px;margin-top:64px}
+.closer p.big{font-family:'Playfair Display',serif;font-size:clamp(22px,3.4vw,30px);font-style:italic;max-width:640px;margin:0 auto 22px;color:#f2e8c9}
+.closer .sig{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:13px;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 0 40px}
+
+@media print{
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Fluency Blocks · Programme personnalisé</div>
+    <h1>Programme d'anglais de Marie</h1>
+    <p class="sub">Construit à partir de tes propres réponses, pour passer de « je comprends mais je n'ose pas » à des conversations réelles, en douze semaines.</p>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2 class="sec"><span class="num">1</span>Ce que j'ai entendu dans tes réponses</h2>
+  <ul class="ticks">
+    <li><b>Tu as déjà une base.</b> Tu avais de bonnes notes en anglais au collège. Les mots ne sont pas partis, ils dorment. On les réveille ensemble.</li>
+    <li><b>Ton niveau aujourd'hui :</b> 1 sur 5 à l'oral. C'est notre ligne de départ, pas un verdict.</li>
+    <li><b>Pourquoi c'est important :</b> pour toi, l'anglais est synonyme de liberté. Voyager sans frein, parler avec des commerçants internationaux, ouvrir des opportunités professionnelles, et un jour animer des réunions.</li>
+    <li><b>Ce qui bloque :</b> la peur d'être jugée (5/5) et le blanc, « je sais mais ça ne sort pas » (5/5). Le stress est plus bas (2/5). Le problème n'est pas ton anglais, c'est la peur.</li>
+    <li><b>Ce qui marche pour toi :</b> ta conversation d'une heure avec un inconnu qui t'aidait à trouver les mots sans jamais juger ton accent. On recrée ce sentiment à chaque séance.</li>
+    <li><b>Ce qui a été dur :</b> l'exposé de l'année dernière devant un public, où le stress a tout mélangé. On prépare ce moment pas à pas.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">2</span>Tes objectifs</h2>
+  <div class="goals">
+    <div class="goal"><h3>Dans 3 mois</h3><p>Un meilleur niveau, et la confiance pour continuer malgré les erreurs. Tu sors du « bloquée ».</p></div>
+    <div class="goal"><h3>Dans 1 an</h3><p>T'exprimer avec fluidité, avec beaucoup de vocabulaire, une bonne prononciation et un bon accent. Parler avec des natifs, tenir des conversations professionnelles et animer des réunions.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">3</span>Comment on travaille : quatre règles</h2>
+  <ul class="ticks">
+    <li><b>Espace bienveillant.</b> Pas de tests, pas de notes. Je ne te coupe jamais au milieu d'une phrase. L'erreur est une information, pas un échec.</li>
+    <li><b>Des chunks, pas des règles de grammaire.</b> Tu apprends des phrases toutes prêtes et surtout quand les utiliser. Au collège, on t'a appris la conjugaison. Ici, tu apprends à communiquer.</li>
+    <li><b>D'abord écouter, ensuite parler.</b> Des voix réelles, lentement au début. Puis le shadowing : tu répètes en même temps que la voix, comme un écho.</li>
+    <li><b>Construit autour de toi.</b> Chaque séance utilise ta vie, ton travail et tes objectifs. Le programme évolue avec toi.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">4</span>Les trois phases</h2>
+
+  <div class="phase p1">
+    <div class="head"><span class="wk">Semaines 1 à 3</span><h3>Phase 1 · Réveiller ce que tu sais</h3></div>
+    <div class="body">
+      <p><b>Objectif :</b> te sentir en sécurité quand tu parles à voix haute.<br>
+      <b>Thème :</b> te présenter. Ton pays, tes langues (français, haoussa, zarma, un peu de peulh) et pourquoi tu apprends l'anglais.</p>
+      <h4>Vocabulaire concret</h4>
+      <ul class="chunks">
+        <li>Identité : <span class="en">"My name is Mariama.", "I come from Niger.", "I speak four languages.", "I work in..."</span></li>
+        <li>Phrases de secours pour le blanc : <span class="en">"Give me a second.", "How do you say...?", "Let me think.", "Could you repeat that, please?", "Can you speak more slowly, please?"</span></li>
+      </ul>
+      <h4>Grammaire, simple et au service de la parole</h4>
+      <ul class="chunks">
+        <li>Le présent avec "be" et les verbes courants : <span class="en">I am, I work, I live, I speak.</span></li>
+        <li>Les questions avec do/does et les mots what, where, when, how.</li>
+        <li>Can / can't pour la capacité et les demandes polies.</li>
+      </ul>
+      <div class="mission"><b>Mission de la phase</b>Un message vocal d'une minute sur toi, enregistré en privé, juste pour toi, pour entendre tes progrès.</div>
+    </div>
+  </div>
+
+  <div class="phase p2">
+    <div class="head"><span class="wk">Semaines 4 à 8</span><h3>Phase 2 · Les vraies conversations</h3></div>
+    <div class="body">
+      <p><b>Objectif :</b> tenir une courte conversation sans te figer.<br>
+      <b>Thèmes :</b> téléphone et visio, voyages et contacts internationaux, films et séries.</p>
+      <h4>Vocabulaire concret</h4>
+      <ul class="chunks">
+        <li>Téléphone : <span class="en">"Hello, this is Marie.", "Can I leave a message?", "Could you call me back?", "I'll confirm by email."</span></li>
+        <li>Voyager et commercer : <span class="en">"How much is it?", "Can you give me a better price?", "I'm just looking, thank you.", "Where is the...?"</span></li>
+        <li>Opinions : <span class="en">"I think that...", "I agree.", "I don't really agree.", "For me, it's..."</span></li>
+      </ul>
+      <h4>Grammaire</h4>
+      <ul class="chunks">
+        <li>Le passé simple : les verbes réguliers et les 20 irréguliers dont tu as vraiment besoin (<span class="en">went, had, said, made, took...</span>).</li>
+        <li>Le futur avec <span class="en">going to</span> et <span class="en">will</span>.</li>
+        <li>Les comparatifs : <span class="en">better, more expensive, easier</span>.</li>
+      </ul>
+      <div class="mission"><b>Mission de la phase</b>Une conversation de 3 minutes avec moi, sans script, sur un sujet que tu choisis.</div>
+    </div>
+  </div>
+
+  <div class="phase p3">
+    <div class="head"><span class="wk">Semaines 9 à 12</span><h3>Phase 3 · Le travail et les réunions</h3></div>
+    <div class="body">
+      <p><b>Objectif :</b> participer à une réunion et faire une courte présentation.<br>
+      <b>Thème :</b> les réunions professionnelles, les e-mails et les appels administratifs.</p>
+      <h4>Vocabulaire concret</h4>
+      <ul class="chunks">
+        <li>Ouvrir : <span class="en">"Let's get started.", "Thank you for being here."</span></li>
+        <li>Donner ton avis : <span class="en">"In my opinion...", "I think we should..."</span></li>
+        <li>Être d'accord ou pas, poliment : <span class="en">"I agree with you.", "I see your point, but..."</span></li>
+        <li>Gérer la parole : <span class="en">"Sorry, could you say that again?", "Just a moment, please.", "To sum up..."</span></li>
+        <li>Clôturer : <span class="en">"Thank you, everyone.", "See you next week."</span></li>
+      </ul>
+      <h4>Grammaire</h4>
+      <ul class="chunks">
+        <li>Le present perfect pour parler d'expérience : <span class="en">"I have worked on...", "I have never been to..."</span></li>
+        <li>Les modaux de politesse : <span class="en">could, would, should</span>.</li>
+        <li>Les connecteurs : <span class="en">first, then, because, so, but</span>.</li>
+      </ul>
+      <div class="mission"><b>Mission de la phase</b>Une mini-présentation de 5 minutes sur ton travail, puis quelques questions. C'est l'exercice qui a été dur l'année dernière. On le répare ici, d'abord devant moi, ensuite devant un petit groupe.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">5</span>Écouter : ton matériel d'écoute</h2>
+  <div class="listen-card">
+    <h3>Learn English With TV Series</h3>
+    <p>La chaîne YouTube qui t'apprend l'anglais avec des scènes de séries et de films, avec explications, prononciation et sous-titres. Une vidéo par semaine suffit.</p>
+    <a class="btn" href="https://www.youtube.com/@LearnEnglishWithTVSeries" target="_blank" rel="noopener">Ouvrir la chaîne YouTube</a>
+  </div>
+  <h4 style="margin-top:26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)">Comment l'utiliser, méthode Fluency Blocks</h4>
+  <ol class="steps">
+    <li>Regarde la scène une fois sans sous-titres, juste pour comprendre l'histoire.</li>
+    <li>Regarde-la avec les sous-titres en anglais et note 3 chunks.</li>
+    <li>Fais du shadowing sur 30 secondes de la scène, comme un écho.</li>
+    <li>Réutilise tes 3 chunks dans des phrases sur ta propre vie.</li>
+  </ol>
+  <p class="note">En plus : les enregistrements courts que je te prépare chaque semaine (avec des questions avant l'écoute), des chansons que tu aimes, et des podcasts lents pour débutants.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">6</span>Une séance type (60 minutes)</h2>
+  <div class="session">
+    <div class="slot"><div class="t">5 min</div><div class="n">Échauffement : comment tu vas aujourd'hui ? Tes mots, sans pression.</div></div>
+    <div class="slot"><div class="t">10 min</div><div class="n">Écoute : un enregistrement court, avec les questions d'abord.</div></div>
+    <div class="slot"><div class="t">15 min</div><div class="n">Nouveaux chunks : la phrase, quand l'utiliser, un exemple modèle.</div></div>
+    <div class="slot"><div class="t">10 min</div><div class="n">Shadowing : tu répètes avec la voix, puis seule.</div></div>
+    <div class="slot"><div class="t">15 min</div><div class="n">Mission : une vraie situation de ta vie ou de ton travail.</div></div>
+    <div class="slot"><div class="t">5 min</div><div class="n">Bilan : ce qui a bien marché, ce qu'on pratique cette semaine.</div></div>
+  </div>
+  <p class="note">Les séances ont lieu le week-end, quand tu es libre. On confirme les jours et les horaires ensemble.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">7</span>Entre les séances : 10 minutes par jour</h2>
+  <ul class="ticks">
+    <li>Écoute l'enregistrement de la semaine une fois.</li>
+    <li>Fais 2 minutes de shadowing.</li>
+    <li>Dis 3 chunks à voix haute, seule, devant un miroir ou en marchant.</li>
+    <li>Chaque semaine, un message vocal pour toi ou pour moi.</li>
+  </ul>
+  <p class="note">Court et régulier bat long et rare.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">8</span>Ton plan contre la peur</h2>
+  <ul class="ticks">
+    <li><b>Avant de parler :</b> inspire 4 secondes, expire 6 secondes. Rappelle-toi : personne ici ne te juge.</li>
+    <li><b>Si tu as un blanc :</b> utilise une phrase de secours, puis dis le premier mot qui vient. Un seul mot lance la phrase.</li>
+    <li><b>Si tu fais une erreur :</b> continue. On la regarde après, ensemble, sans honte.</li>
+  </ul>
+  <div class="callout">Parler devant un public est difficile en français aussi, tu me l'as dit. C'est une compétence de confiance, et tu la construis en anglais et en français en même temps.</div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">9</span>Comment on saura que ça marche</h2>
+  <ul class="ticks">
+    <li><b>Semaine 3 :</b> tu te présentes pendant 1 minute sans t'arrêter.</li>
+    <li><b>Semaine 8 :</b> tu tiens une conversation de 3 minutes, et tu utilises une phrase de secours quand tu as un blanc.</li>
+    <li><b>Semaine 12 :</b> tu fais une présentation de 5 minutes à l'aise. Ton score de peur est passé de 5 à 3 ou moins.</li>
+  </ul>
+  <p class="note">On refait ton questionnaire en semaine 6 et en semaine 12 pour comparer.</p>
+</section>
+
+</main>
+
+<div class="closer">
+  <p class="big">« Mariama, tu en as déjà envie, et c'est le plus important. On commence. »</p>
+  <div class="sig">Stephen</div>
+</div>
+
+<footer>Fluency Blocks · Programme d'anglais de Marie · Décembre 2026</footer>
+
+</body>
+</html>
